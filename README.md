@@ -8,7 +8,7 @@ Live site: [https://gabekoenig.github.io/Anna-Workout-Tracker/](https://gabekoen
 
 - Four switchable programs: Prenatal Strength & Mobility (default), Strength & Muscle, Pilates / Core / Low-Impact, and Strength + Half Marathon Prep
 - A 4-week plan for each program, with a weekly strip so today’s session is obvious
-- Home and Gym modes, plus per-exercise swaps and alternates
+- Home and Gym modes, plus per-exercise swaps and alternates. Home is tailored to bands, one 50 lb dumbbell, a pair of 10 lb dumbbells, a foam roller, a sturdy chair, and a mat. Gym is tailored to the Orem Rec Center.
 - Set logging with weight, reps, last-time comparisons, rest timer, PRs, and exercise history
 - Progress calendar, weekly streak, and a configurable weekly goal
 - JSON export and import so history can be backed up or moved to another device

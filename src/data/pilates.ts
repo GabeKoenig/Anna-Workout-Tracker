@@ -5,29 +5,29 @@ const mat = workout('pi-mat', 'Mat Foundation', 'Control, breath, and alignment'
   ex('pi-m-wu1', 'warmup', 1, '6 breaths', 10, v('Pilates Breath', 'Mat', 'Inhale wide into the ribs. Exhale and knit the ribs.'), v('Pilates Breath', 'Mat', 'Inhale wide into the ribs. Exhale and knit the ribs.'), { logKind: 'time' }),
   ex('pi-m-wu2', 'warmup', 1, '8', 15, v('Pelvic Clock', 'Mat', 'Tiny tilts. Keep the breath moving.'), v('Pelvic Clock', 'Mat', 'Tiny tilts. Keep the breath moving.')),
   ex('pi-m-1', 'main', 2, '8', 30, v('Hundred Prep', 'Mat', 'Head stays down if the neck complains. Pump the arms.'), v('Hundred Prep', 'Mat', 'Head stays down if the neck complains. Pump the arms.')),
-  ex('pi-m-2', 'main', 2, '8', 30, v('Single Leg Stretch', 'Mat', 'Switch legs without rocking the pelvis.'), v('Single Leg Stretch', 'Reformer or mat', 'Switch legs without rocking the pelvis.')),
+  ex('pi-m-2', 'main', 2, '8', 30, v('Single Leg Stretch', 'Mat', 'Switch legs without rocking the pelvis.'), v('Single Leg Stretch', 'Mat', 'Switch legs without rocking the pelvis.')),
   ex('pi-m-3', 'main', 2, '6', 30, v('Roll-Up', 'Mat', 'Peel up one vertebra at a time.'), v('Roll-Up', 'Mat', 'Peel up one vertebra at a time.')),
-  ex('pi-m-4', 'main', 2, '8 / side', 30, v('Side Kick Series', 'Mat', 'Hips stacked. Kick from the inner thigh.'), v('Side Kick Series', 'Mat', 'Hips stacked. Kick from the inner thigh.')),
+  ex('pi-m-4', 'main', 2, '8 / side', 30, v('Side Kick Series', 'Mat', 'Hips stacked. Kick from the inner thigh.'), v('Cable Side Kick', 'Cable', 'Hips stacked. Kick from the inner thigh.')),
   ex('pi-m-f1', 'finisher', 1, '6', 20, v('Spine Stretch Forward', 'Mat', 'Sit tall, then curl over the legs.'), v('Spine Stretch Forward', 'Mat', 'Sit tall, then curl over the legs.')),
-  ex('pi-m-f2', 'finisher', 1, '40s', 10, v('Rest in Constructive Rest', 'Mat', 'Knees bent, feet on the floor, jaw soft.'), v('Rest in Constructive Rest', 'Mat', 'Knees bent, feet on the floor, jaw soft.'), { logKind: 'time' }),
+  ex('pi-m-f2', 'finisher', 1, '40s', 10, v('Foam Roller Rest', 'Foam roller', 'Support the upper back and let the ribs soften.'), v('Rest in Constructive Rest', 'Mat', 'Knees bent, feet on the floor, jaw soft.'), { logKind: 'time' }),
 ])
 
 const lower = workout('pi-lower', 'Lower Body Sculpt', 'Glutes, thighs, and quiet hips', 38, 'lift', [
   ex('pi-l-wu1', 'warmup', 1, '10', 15, v('Bridging', 'Mat', 'Articulate the spine up and down.'), v('Bridging', 'Mat', 'Articulate the spine up and down.')),
-  ex('pi-l-wu2', 'warmup', 1, '8 / side', 15, v('Standing Hip Circles', 'Bodyweight', 'Keep the standing hip quiet.'), v('Standing Hip Circles', 'Bodyweight', 'Keep the standing hip quiet.')),
-  ex('pi-l-1', 'main', 3, '12', 40, v('Banded Squat', 'Mini band', 'Knees press out. Heels stay down.'), v('Pilates Reformer Footwork', 'Reformer', 'Press through the whole foot.'), {
+  ex('pi-l-wu2', 'warmup', 1, '8 / side', 15, v('Standing Hip Circles', 'Chair', 'Hold the chair. Keep the standing hip quiet.'), v('Standing Hip Circles', 'Bodyweight', 'Keep the standing hip quiet.')),
+  ex('pi-l-1', 'main', 3, '12', 40, v('Banded Squat', 'Band', 'Knees press out. Heels stay down.'), v('Leg Press, Light', 'Leg press', 'Slow tempo. No lockout slam.'), {
     altHome: v('Chair Squat', 'Chair', 'Tap the chair, then stand tall.'),
-    altGym: v('Leg Press, Light', 'Machine', 'Slow tempo. No lockout slam.'),
+    altGym: v('Goblet Squat', 'Dumbbell', 'Sit between the heels. Chest proud.'),
   }),
   ex('pi-l-2', 'main', 3, '12', 40, v('Side-Lying Inner Thigh Lift', 'Mat', 'Toes slightly down. Lift from the inner thigh.'), v('Inner Thigh Machine', 'Machine', 'Slow close. No bouncing.')),
-  ex('pi-l-3', 'main', 3, '10 / side', 40, v('Curtsy Lunge', 'Bodyweight', 'Cross back softly. Front knee tracks the toes.'), v('Cable Curtsy Lunge', 'Cable', 'Cross back softly. Front knee tracks the toes.')),
-  ex('pi-l-4', 'main', 3, '12', 35, v('Donkey Kick', 'Mini band', 'Keep the low back still.'), v('Cable Glute Kickback', 'Cable', 'Keep the low back still.')),
-  ex('pi-l-f1', 'finisher', 2, '12', 25, v('Calf Raise', 'Bodyweight', 'Pause at the top.'), v('Calf Raise Machine', 'Machine', 'Pause at the top.')),
+  ex('pi-l-3', 'main', 3, '10 / side', 40, v('Curtsy Lunge', '10 lb DBs', 'Hold the pair of 10s. Cross back softly.'), v('Cable Curtsy Lunge', 'Cable', 'Cross back softly. Front knee tracks the toes.')),
+  ex('pi-l-4', 'main', 3, '12', 35, v('Banded Donkey Kick', 'Band + mat', 'Keep the low back still.'), v('Cable Glute Kickback', 'Cable', 'Keep the low back still.')),
+  ex('pi-l-f1', 'finisher', 2, '12', 25, v('Calf Raise', 'Chair', 'Hold the chair. Pause at the top.'), v('Calf Raise Machine', 'Machine', 'Pause at the top.')),
   ex('pi-l-f2', 'finisher', 1, '30s / side', 15, v('Figure-Four Stretch', 'Mat', 'Keep the sacrum heavy.'), v('Figure-Four Stretch', 'Mat', 'Keep the sacrum heavy.'), { logKind: 'time' }),
 ])
 
 const mobility = workout('pi-mob', 'Mobility Flow', 'Hips, spine, and shoulders', 30, 'mobility', [
-  ex('pi-o-wu1', 'warmup', 1, '6 / side', 10, v('Cat-Cow', 'Mat', 'Move with the breath.'), v('Cat-Cow', 'Mat', 'Move with the breath.')),
+  ex('pi-o-wu1', 'warmup', 1, '6 / side', 10, v('Foam Roller Cat-Cow', 'Foam roller', 'Roll the upper back, then move with the breath.'), v('Cat-Cow', 'Mat', 'Move with the breath.')),
   ex('pi-o-1', 'main', 1, '6 / side', 15, v('Thread the Needle', 'Mat', 'Melt the shoulder toward the floor.'), v('Thread the Needle', 'Mat', 'Melt the shoulder toward the floor.')),
   ex('pi-o-2', 'main', 1, '5 / side', 15, v('World’s Greatest Stretch', 'Mat', 'Open the hip, then the chest.'), v('World’s Greatest Stretch', 'Mat', 'Open the hip, then the chest.')),
   ex('pi-o-3', 'main', 1, '8', 15, v('Down Dog to Cobra', 'Mat', 'Bend the knees in down dog if the hamstrings pull.'), v('Down Dog to Cobra', 'Mat', 'Bend the knees in down dog if the hamstrings pull.')),
@@ -43,8 +43,8 @@ const upper = workout('pi-upper', 'Upper Body & Posture', 'Shoulders, arms, and 
     altHome: v('Prone Y Raise', 'Mat', 'Thumbs up. Lift only as high as the neck stays easy.'),
     altGym: v('Chest-Supported Row', 'Machine', 'Chest stays on the pad.'),
   }),
-  ex('pi-u-2', 'main', 3, '10', 40, v('Incline Push-Up', 'Chair', 'Body stays in one line.'), v('Dumbbell Chest Press', 'Dumbbells + bench', 'Lower with a two-count.')),
-  ex('pi-u-3', 'main', 3, '12', 35, v('Light Lateral Raise', 'Dumbbells', 'Pour the pinkies slightly up.'), v('Cable Lateral Raise', 'Cable', 'Pour the pinkies slightly up.')),
+  ex('pi-u-2', 'main', 3, '10', 40, v('Incline Push-Up', 'Chair', 'Hands on the chair. Body stays in one line.'), v('Dumbbell Chest Press', 'Dumbbells + bench', 'Lower with a two-count.')),
+  ex('pi-u-3', 'main', 3, '12', 35, v('10 lb Lateral Raise', '10 lb DBs', 'Pour the pinkies slightly up. Slow tempo.'), v('Cable Lateral Raise', 'Cable', 'Pour the pinkies slightly up.')),
   ex('pi-u-4', 'main', 3, '12', 35, v('Band External Rotation', 'Band', 'Elbow glued to the side.'), v('Cable External Rotation', 'Cable', 'Elbow glued to the side.')),
   ex('pi-u-f1', 'finisher', 2, '10', 25, v('Swimming', 'Mat', 'Opposite arm and leg hover. Neck stays long.'), v('Swimming', 'Mat', 'Opposite arm and leg hover. Neck stays long.')),
   ex('pi-u-f2', 'finisher', 1, '40s', 10, v('Doorway Pec Stretch', 'Doorway', 'Step through gently. No forcing.'), v('Doorway Pec Stretch', 'Doorway', 'Step through gently. No forcing.'), { logKind: 'time' }),
@@ -66,7 +66,7 @@ export const pilatesProgram: ProgramDef = expandProgram({
   shortName: 'Pilates',
   tagline: 'Controlled tempo, posture, and sculpt',
   description:
-    'Mat, band, and light-dumbbell sessions with a slower tempo. Built for posture, deep core, and low-impact strength.',
+    'Mat, band, foam roller, and 10 lb dumbbell sessions with a slower tempo. Built for posture, deep core, and low-impact strength.',
   themes: ['Find Alignment', 'Add Control', 'Sculpt', 'Integrate'],
   template: [
     day(0, 'pi-mat', 'Mat Foundation'),

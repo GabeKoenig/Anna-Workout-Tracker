@@ -577,6 +577,22 @@ h3 {
   padding-top: 24px;
 }
 
+.equip-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.equip-list li {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--card-2);
+  color: var(--text);
+}
+
 @media (min-width: 481px) {
   body {
     background: #07080a;
