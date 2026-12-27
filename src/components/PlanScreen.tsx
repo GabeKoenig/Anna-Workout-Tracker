@@ -81,7 +81,7 @@ export function PlanScreen({
           <div className="meta-row">
             <span>{workout.minutes} min</span>
             <span>{workout.exercises.length} moves</span>
-            <span>{state.mode === 'home' ? 'Home setup' : 'Gym setup'}</span>
+            <span>{state.mode === 'home' ? 'Home kit' : 'Orem Rec Center'}</span>
           </div>
           {workout.note ? <p className="note">{workout.note}</p> : null}
           {program.note ? <p className="note">{program.note}</p> : null}
