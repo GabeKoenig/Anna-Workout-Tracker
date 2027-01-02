@@ -84,6 +84,8 @@ export interface WorkoutLog {
   completedAt: string
   durationSec: number
   exercises: LoggedExercise[]
+  scheduledDate?: string
+  scheduledLabel?: string
 }
 
 export interface ActiveExercise {

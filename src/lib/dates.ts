@@ -90,3 +90,9 @@ export function formatDuration(totalSec: number): string {
   const s = totalSec % 60
   return `${m}:${String(s).padStart(2, '0')}`
 }
+
+export function localDateFromTimestamp(value: string): string | null {
+  const parsed = new Date(value)
+  if (Number.isNaN(parsed.getTime())) return null
+  return isoDate(parsed)
+}

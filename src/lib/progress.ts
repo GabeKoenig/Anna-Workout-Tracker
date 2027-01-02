@@ -1,11 +1,42 @@
-import { isoWeekKey, parseISODate } from './dates'
-import type { LoggedExercise, PersonalRecord, SetLog, WorkoutLog } from '../types'
+import { getProgram } from '../data'
+import { isoWeekKey, localDateFromTimestamp, parseISODate, programWeekNumber, WEEKDAYS_LONG, weekdayIndex } from './dates'
+import type { LoggedExercise, PersonalRecord, ProgramId, SetLog, WorkoutLog } from '../types'
+
+export function logCalendarDate(log: WorkoutLog): string {
+  if (log.completedAt) {
+    const local = localDateFromTimestamp(log.completedAt)
+    if (local) return local
+  }
+  return log.date
+}
+
+export function scheduledWorkoutLabel(
+  log: WorkoutLog,
+  programStarts: Record<ProgramId, string>,
+): string {
+  if (log.scheduledLabel) return log.scheduledLabel
+  const scheduledDate = log.scheduledDate ?? log.date
+  const program = getProgram(log.programId)
+  const date = parseISODate(scheduledDate)
+  const week = programWeekNumber(programStarts[log.programId], date, program.weeks.length)
+  return `Week ${week}, ${WEEKDAYS_LONG[weekdayIndex(date)]}: ${log.workoutName}`
+}
+
+function completedAtMs(log: WorkoutLog): number {
+  const stamp = Date.parse(log.completedAt || '')
+  if (!Number.isNaN(stamp)) return stamp
+  return parseISODate(logCalendarDate(log)).getTime()
+}
+
+function logsByCompletion(logs: WorkoutLog[]): WorkoutLog[] {
+  return [...logs].sort((a, b) => completedAtMs(a) - completedAtMs(b))
+}
 
 export function lastSessionForExercise(
   logs: WorkoutLog[],
   exerciseName: string,
 ): WorkoutLog | undefined {
-  return [...logs]
+  return logsByCompletion(logs)
     .reverse()
     .find((log) => log.exercises.some((exercise) => exercise.name === exerciseName))
 }
@@ -68,7 +99,7 @@ export function detectPrs(previousLogs: WorkoutLog[], nextLog: WorkoutLog): Pers
         exerciseName: exercise.name,
         weight: current.weight,
         reps,
-        date: nextLog.date,
+        date: logCalendarDate(nextLog),
         logId: nextLog.id,
       })
     }
@@ -79,7 +110,7 @@ export function detectPrs(previousLogs: WorkoutLog[], nextLog: WorkoutLog): Pers
 export function allPrs(logs: WorkoutLog[]): PersonalRecord[] {
   const records: PersonalRecord[] = []
   const seen: WorkoutLog[] = []
-  for (const log of logs) {
+  for (const log of logsByCompletion(logs)) {
     records.push(...detectPrs(seen, log))
     seen.push(log)
   }
@@ -88,14 +119,14 @@ export function allPrs(logs: WorkoutLog[]): PersonalRecord[] {
 
 export function workoutsThisWeek(logs: WorkoutLog[], now = new Date()): number {
   const key = isoWeekKey(now)
-  return logs.filter((log) => isoWeekKey(parseISODate(log.date)) === key).length
+  return logs.filter((log) => isoWeekKey(parseISODate(logCalendarDate(log))) === key).length
 }
 
 export function weeklyStreak(logs: WorkoutLog[], goal: number, now = new Date()): number {
   if (logs.length === 0) return 0
   const counts = new Map<string, number>()
   for (const log of logs) {
-    const key = isoWeekKey(parseISODate(log.date))
+    const key = isoWeekKey(parseISODate(logCalendarDate(log)))
     counts.set(key, (counts.get(key) ?? 0) + 1)
   }
 
@@ -113,9 +144,11 @@ export function weeklyStreak(logs: WorkoutLog[], goal: number, now = new Date())
 }
 
 export function logsOnDate(logs: WorkoutLog[], date: string): WorkoutLog[] {
-  return logs.filter((log) => log.date === date)
+  return logs.filter((log) => logCalendarDate(log) === date)
 }
 
 export function historyForExercise(logs: WorkoutLog[], exerciseName: string): WorkoutLog[] {
-  return logs.filter((log) => log.exercises.some((exercise) => exercise.name === exerciseName)).reverse()
+  return logsByCompletion(logs)
+    .filter((log) => log.exercises.some((exercise) => exercise.name === exerciseName))
+    .reverse()
 }

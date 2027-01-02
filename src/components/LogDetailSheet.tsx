@@ -1,9 +1,11 @@
 import { getProgram } from '../data'
 import { formatDuration } from '../lib/dates'
-import { formatSet } from '../lib/progress'
+import { formatSet, logCalendarDate, scheduledWorkoutLabel } from '../lib/progress'
+import { useStore } from '../store'
 import type { WorkoutLog } from '../types'
 
 export function LogDetailSheet({ log, onClose }: { log: WorkoutLog; onClose: () => void }) {
+  const { state } = useStore()
   return (
     <div className="sheet-backdrop" onClick={onClose}>
       <div className="sheet" onClick={(event) => event.stopPropagation()} data-testid="log-detail">
@@ -19,8 +21,9 @@ export function LogDetailSheet({ log, onClose }: { log: WorkoutLog; onClose: () 
           </button>
         </div>
         <p className="muted">
-          {log.date} · {formatDuration(log.durationSec)}
+          {logCalendarDate(log)} · {formatDuration(log.durationSec)}
         </p>
+        <p className="muted">{scheduledWorkoutLabel(log, state.programStarts)}</p>
         <div className="stack tight">
           {log.exercises.map((exercise) => (
             <article key={exercise.exerciseId} className="list-card static">

@@ -1,5 +1,5 @@
 import { formatShortDate } from '../lib/dates'
-import { formatSet, historyForExercise } from '../lib/progress'
+import { formatSet, historyForExercise, logCalendarDate } from '../lib/progress'
 import { useStore } from '../store'
 
 export function HistorySheet({
@@ -34,7 +34,7 @@ export function HistorySheet({
               return (
                 <article key={log.id} className="list-card static">
                   <strong>
-                    {formatShortDate(log.date)} · {log.workoutName}
+                    {formatShortDate(logCalendarDate(log))} · {log.workoutName}
                   </strong>
                   <span>
                     {exercise.sets
