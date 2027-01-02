@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getProgram } from '../data'
-import { formatDuration } from '../lib/dates'
+import { formatDuration, isoDate, parseISODate, programWeekNumber, WEEKDAYS_LONG, weekdayIndex } from '../lib/dates'
 import { detectPrs, formatSet, lastSetsForExercise } from '../lib/progress'
 import {
   emptySet,
@@ -75,17 +75,27 @@ export function WorkoutScreen({ onClose }: { onClose: () => void }) {
 
   function finish() {
     if (!active || !workout) return
+    const completedAt = new Date()
+    const scheduledDate = active.date
+    const scheduled = parseISODate(scheduledDate)
+    const week = programWeekNumber(
+      state.programStarts[active.programId],
+      scheduled,
+      program.weeks.length,
+    )
     const log: WorkoutLog = {
       id: crypto.randomUUID(),
-      date: active.date,
+      date: isoDate(completedAt),
       programId: active.programId,
       workoutId: active.workoutId,
       workoutName: workout.name,
       mode: active.mode,
       startedAt: active.startedAt,
-      completedAt: new Date().toISOString(),
-      durationSec: Math.max(1, Math.round((Date.now() - new Date(active.startedAt).getTime()) / 1000)),
+      completedAt: completedAt.toISOString(),
+      durationSec: Math.max(1, Math.round((completedAt.getTime() - new Date(active.startedAt).getTime()) / 1000)),
       exercises: toLoggedExercises(workout, active),
+      scheduledDate,
+      scheduledLabel: `Week ${week}, ${WEEKDAYS_LONG[weekdayIndex(scheduled)]}: ${workout.name}`,
     }
     const prs = detectPrs(state.logs, log)
     completeWorkout(log)
